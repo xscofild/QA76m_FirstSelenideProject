@@ -1,0 +1,30 @@
+<configuration>
+    <!-- Logback — система логирования. Этот файл управляет что показывать в консоли. -->
+    <!-- Файл должен называться logback-test.xml и лежать в src/test/resources -->
+
+    <!-- STDOUT — выводим логи в консоль -->
+    <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <!-- %msg%n — только текст сообщения, без даты и уровня лога -->
+            <pattern>%msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Selenide — показываем только WARNING и выше, INFO скрываем -->
+    <logger name="com.codeborne.selenide"       level="WARN"/>
+
+    <!-- Selenium — показываем только ERROR, убираем лишний шум -->
+    <logger name="org.openqa.selenium"          level="ERROR"/>
+
+    <!-- Убирает WARNING: Unable to find an exact match for CDP version -->
+    <logger name="org.openqa.selenium.devtools" level="OFF"/>
+
+    <!-- WebDriverManager — показываем только WARNING -->
+    <logger name="io.github.bonigarcia"         level="WARN"/>
+
+    <!-- Всё остальное — только ERROR -->
+    <root level="ERROR">
+        <appender-ref ref="STDOUT"/>
+    </root>
+
+</configuration>

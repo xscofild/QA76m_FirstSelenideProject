@@ -1,0 +1,2 @@
+// Название проекта — используется Gradle и IntelliJ
+rootProject.name = 'QA76m_FirstSelenideProject'

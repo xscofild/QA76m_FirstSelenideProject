@@ -1,0 +1,30 @@
+plugins {
+    id 'java'
+}
+
+group   = 'org.example'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    // Центральный репозиторий Maven — откуда скачиваются зависимости
+    mavenCentral()
+}
+
+dependencies {
+    // Selenide — обёртка над Selenium, упрощает работу с браузером
+    implementation 'com.codeborne:selenide:7.15.0'
+
+    // Cucumber — фреймворк для BDD тестов на языке Gherkin
+    testImplementation 'io.cucumber:cucumber-java:7.34.3'
+    testImplementation 'io.cucumber:cucumber-junit:7.34.3'
+
+    // Logback — система логирования, нужна чтобы управлять выводом в консоль
+    testRuntimeOnly 'ch.qos.logback:logback-classic:1.5.18'
+}
+
+test {
+    useJUnit()
+    // Передаём конфиг JUL в JVM — глушит CDP WARNING при запуске через Gradle
+    // Для IntelliJ добавить вручную в VM options конфигурации запуска
+    systemProperty 'java.util.logging.config.file', file('src/test/resources/logging.properties')
+}
