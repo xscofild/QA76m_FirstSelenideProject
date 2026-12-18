@@ -1,6 +1,7 @@
 package de.sconto.stepDefinitions;
 
 import com.codeborne.selenide.Selenide;
+import de.sconto.credentials.TestCredentials;
 import de.sconto.pages.HomePage;
 import de.sconto.pages.LoginPage;
 import de.sconto.pages.ProfilePage;
@@ -71,19 +72,19 @@ public class LoginSteps {
 
     /**
      * Вводим email и пароль в форму логина.
-     * TODO: вынести данные в конфиг — хранить пароль в коде плохая практика.
+     * Значения берутся из SCONTO_EMAIL и SCONTO_PASSWORD (env или -D), не из исходников.
      */
     @And("User enters correct data")
     public void user_enters_correct_data() {
-        loginPage.enterEmail("serdarkerimovv@gmail.com");
-        loginPage.enterPassword("Qwertz123!");
+        loginPage.enterEmail(TestCredentials.email());
+        loginPage.enterPassword(TestCredentials.password());
     }
 
     /*  Вариант с лекции:
     @And("User enters correct data")
     public void user_Enters_Correct_Data() {
         loginPage = Selenide.page(LoginPage.class);
-        loginPage.enterData("serdarkerimovv@gmail.com", "Qwertz123!");
+        loginPage.enterData(TestCredentials.email(), TestCredentials.password());
     }
     */
 
@@ -124,19 +125,20 @@ public class LoginSteps {
 
     /**
      * Проверяем что имя пользователя отображается в шапке.
+     * Имя берётся из SCONTO_DISPLAY_NAME, не из исходников.
      * shouldHave(text()) — не требует точного совпадения, достаточно что текст входит в содержимое.
      * Финальный assert — подтверждает успешный вход.
      */
     @Then("User verifies his name is displayed")
     public void user_verifies_his_name_is_displayed() {
-        profilePage.verifyUserName("Serdar Kerimov");
+        profilePage.verifyUserName(TestCredentials.displayName());
     }
 
     /*  Вариант с лекции:
     @Then("User verifies his name is displayed")
     public void verify_his_user_name() {
         profilePage = Selenide.page(ProfilePage.class);
-        profilePage.verifyUserName("Serdar Kerimov");
+        profilePage.verifyUserName(TestCredentials.displayName());
     }
     */
 
