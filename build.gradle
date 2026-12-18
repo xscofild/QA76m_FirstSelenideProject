@@ -27,4 +27,13 @@ test {
     // Передаём конфиг JUL в JVM — глушит CDP WARNING при запуске через Gradle
     // Для IntelliJ добавить вручную в VM options конфигурации запуска
     systemProperty 'java.util.logging.config.file', file('src/test/resources/logging.properties')
+
+    // ./gradlew test -DSCONTO_EMAIL=... не попадает в тестовую JVM само.
+    // Переменные окружения с теми же именами Gradle наследует без этой настройки.
+    ["SCONTO_EMAIL", "SCONTO_PASSWORD", "SCONTO_DISPLAY_NAME"].each { key ->
+        def value = System.getProperty(key)
+        if (value != null && !value.trim().isEmpty()) {
+            systemProperty key, value
+        }
+    }
 }
